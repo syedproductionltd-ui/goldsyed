@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Syed Productions — Metallic Gold Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  :root {
+    --black: #090909;
+    --panel: #0f0f10;
+    --panel-2: #151412;
+    --line: rgba(214, 182, 117, 0.14);
+    --ink: #ece7db;
+    --muted: #a49d8d;
+    --deep: #8C682F;
+    --antique: #A98245;
+    --champagne: #D6B675;
+    --bright: #F5E4AD;
+    --soft: #C6A56B;
+    --biscuit: linear-gradient(180deg, #F5E4AD 0%, #D6B675 20%, #C6A56B 52%, #A98245 78%, #8C682F 100%);
+    --metal: linear-gradient(105deg, #8C682F 0%, #A98245 14%, #D6B675 28%, #F5E4AD 40%, #D6B675 50%, #C6A56B 62%, #A98245 76%, #D6B675 90%, #8C682F 100%);
+    --display: 'Cinzel', 'Playfair Display', Georgia, serif;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(720px 520px at 12% -6%, rgba(201, 169, 97, 0.10), transparent 60%),
+      radial-gradient(680px 520px at 100% 8%, rgba(140, 104, 47, 0.10), transparent 60%),
+      radial-gradient(900px 700px at 50% 120%, rgba(214, 182, 117, 0.08), transparent 60%);
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px 120px;
+  }
+
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 30px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--champagne));
+  }
+
+  .section {
+    padding: 70px 0 10px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 26px;
+    flex-wrap: wrap;
+    margin-bottom: 38px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 22px;
+  }
+
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(26px, 3.4vw, 40px);
+    letter-spacing: -0.01em;
+    margin: 10px 0 0;
+    color: var(--ink);
+  }
+
+  .section-head p {
+    margin: 0;
+    max-width: 430px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  .label {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .metal-text {
+    position: relative;
+    display: inline-block;
+    font-family: var(--display);
+    font-weight: 700;
+    color: transparent;
+    background: var(--metal);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter:
+      drop-shadow(0 1px 0 rgba(255, 245, 210, 0.22))
+      drop-shadow(0 2px 1px rgba(0, 0, 0, 0.75))
+      drop-shadow(0 12px 26px rgba(140, 104, 47, 0.20));
+    animation: metalFlow 9s ease-in-out infinite;
+  }
+
+  .metal-text::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 38%, rgba(255, 252, 240, 0.92) 49%, rgba(255, 255, 255, 0.15) 55%, transparent 63%);
+    background-size: 260% 100%;
+    background-position: 120% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: textSheen 7s linear infinite;
+  }
+
+  @keyframes metalFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes textSheen {
+    0% { background-position: 130% 0; }
+    55%, 100% { background-position: -30% 0; }
+  }
+
+  .hero {
+    padding: 84px 0 40px;
+    text-align: center;
+  }
+
+  .hero-kicker {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 26px;
+  }
+
+  .hero-name {
+    font-family: var(--display);
+    font-size: clamp(20px, 3.4vw, 34px);
+    letter-spacing: 0.26em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-size: clamp(46px, 11vw, 128px);
+    line-height: 0.94;
+    letter-spacing: 0.02em;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .hero-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(16px, 2.2vw, 22px);
+    color: var(--muted);
+    margin: 28px auto 0;
+    max-width: 560px;
+  }
+
+  .hero-note {
+    margin: 34px auto 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--bright), var(--deep));
+    box-shadow: 0 0 8px rgba(245, 228, 173, 0.6);
+  }
+
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(214, 182, 117, 0.5), transparent);
+    margin: 54px 0 8px;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .swatch {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--panel);
+  }
+
+  .swatch-chip {
+    height: 96px;
+    position: relative;
+  }
+
+  .swatch-chip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(150deg, rgba(255, 248, 220, 0.35), transparent 42%, rgba(0, 0, 0, 0.30));
+    mix-blend-mode: overlay;
+  }
+
+  .swatch-body {
+    padding: 12px 14px;
+  }
+
+  .swatch-body strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  .swatch-body span {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-variant: all-small-caps;
+  }
+
+  .metal-bar {
+    margin-top: 22px;
+    height: 76px;
+    border-radius: 16px;
+    background: linear-gradient(105deg, #8C682F, #A98245, #D6B675, #F5E4AD, #D6B675, #C6A56B, #A98245, #8C682F);
+    background-size: 220% 100%;
+    border: 1px solid rgba(255, 245, 210, 0.35);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -10px 22px rgba(80, 55, 20, 0.45),
+      0 18px 40px -18px rgba(201, 169, 97, 0.5);
+    animation: metalFlow 12s linear infinite;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .metal-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 44%, rgba(255, 255, 255, 0.55) 50%, transparent 56%);
+    background-size: 220% 100%;
+    animation: textSheen 6s linear infinite;
+    mix-blend-mode: screen;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .btn-gold {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 245, 210, 0.55);
+    border-radius: 999px;
+    padding: 15px 34px;
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #2a1f0d;
+    background: var(--biscuit);
+    cursor: pointer;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      inset 0 -3px 5px rgba(70, 48, 16, 0.4),
+      0 8px 22px -8px rgba(140, 104, 47, 0.55);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, filter 0.35s ease;
+    isolation: isolate;
+  }
+
+  .btn-gold::after {
+    content: "";
+    position: absolute;
+    top: -30%;
+    left: -80%;
+    width: 55%;
+    height: 160%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    transform: skewX(-22deg);
+    pointer-events: none;
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    filter: saturate(1.05) brightness(1.04);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -3px 6px rgba(70, 48, 16, 0.45),
+      0 14px 30px -10px rgba(201, 169, 97, 0.7),
+      0 0 26px -8px rgba(214, 182, 117, 0.5);
+  }
+
+  .btn-gold:hover::after {
+    animation: btnSweep 0.85s ease forwards;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 15px 30px;
+    font-family: var(--display);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--soft);
+    background: transparent;
+    cursor: pointer;
+    transition: border-color 0.3s ease, color 0.3s ease;
+  }
+
+  .btn-ghost:hover {
+    color: var(--bright);
+    border-color: rgba(214, 182, 117, 0.5);
+  }
+
+  @keyframes btnSweep {
+    from { left: -80%; }
+    to { left: 130%; }
+  }
+
+  .ring {
+    position: relative;
+    border-radius: var(--r, 18px);
+    background: var(--panel);
+    isolation: isolate;
+  }
+
+  .ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: var(--ring-w, 1.4px);
+    background: conic-gradient(
+      from var(--angle),
+      #6b4f22 0deg,
+      #8C682F 28deg,
+      #A98245 58deg,
+      #D6B675 82deg,
+      #F5E4AD 96deg,
+      #C6A56B 118deg,
+      #7a5a28 170deg,
+      #8C682F 230deg,
+      #A98245 300deg,
+      #8C682F 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: ringSpin var(--dur, 8s) linear infinite;
+    animation-delay: var(--delay, 0s);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .ring > .c {
+    position: relative;
+    z-index: 2;
+  }
+
+  .ring:hover::before {
+    filter: brightness(1.3) saturate(1.05);
+  }
+
+  @keyframes ringSpin {
+    to { --angle: 360deg; }
+  }
+
+  .ring--hair { --ring-w: 1px; --dur: 10s; }
+  .ring--hair::before {
+    background: conic-gradient(
+      from var(--angle),
+      #5c4319 0deg,
+      #8C682F 120deg,
+      #C6A56B 170deg,
+      #F5E4AD 185deg,
+      #A98245 205deg,
+      #6b4f22 280deg,
+      #5c4319 360deg
+    );
+  }
+
+  .ring--multi { --ring-w: 2px; --dur: 6.5s; }
+
+  .ring--corner { --ring-w: 1.6px; --dur: 9.5s; }
+  .ring--corner::before {
+    background: conic-gradient(
+      from var(--angle),
+      #7a5a28 0deg,
+      #C6A56B 22deg,
+      #F5E4AD 36deg,
+      #A98245 52deg,
+      #8C682F 96deg,
+      #6b4f22 150deg,
+      #8C682F 186deg,
+      #D6B675 202deg,
+      #F5E4AD 216deg,
+      #A98245 234deg,
+      #8C682F 282deg,
+      #7a5a28 330deg,
+      #7a5a28 360deg
+    );
+  }
+
+  .ring--double { --ring-w: 2px; --dur: 7.5s; }
+  .ring--double {
+    box-shadow:
+      inset 0 0 0 1px rgba(245, 228, 173, 0.18),
+      inset 0 0 26px rgba(214, 182, 117, 0.05);
+  }
+
+  .ring--periodic { --ring-w: 1.6px; --dur: 9s; }
+  .ring--periodic::before {
+    animation-name: ringPeriodic;
+    animation-timing-function: ease-in-out;
+  }
+
+  @keyframes ringPeriodic {
+    0% { --angle: 0deg; }
+    46% { --angle: 178deg; }
+    60% { --angle: 182deg; }
+    100% { --angle: 360deg; }
+  }
+
+  .glow {
+    box-shadow:
+      0 0 0 1px rgba(214, 182, 117, 0.10),
+      0 24px 60px -26px rgba(201, 169, 97, 0.32),
+      0 0 46px -12px rgba(214, 182, 117, 0.18);
+  }
+
+  .sheen {
+    overflow: hidden;
+  }
+
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 32%, rgba(255, 242, 205, 0.07) 46%, transparent 60%);
+    background-size: 230% 100%;
+    animation: sheenMove 10s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes sheenMove {
+    0%, 100% { background-position: 125% 0; }
+    50% { background-position: -25% 0; }
+  }
+
+  .showcase {
+    display: grid;
+    gap: 26px;
+  }
+
+  .portfolio {
+    --r: 20px;
+    overflow: hidden;
+  }
+
+  .portfolio .media {
+    position: relative;
+    height: 300px;
+    background:
+      radial-gradient(120% 120% at 20% 10%, rgba(214, 182, 117, 0.22), transparent 55%),
+      linear-gradient(150deg, #1c1710 0%, #0c0b09 60%, #16120b 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 26px;
+  }
+
+  .portfolio .media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255, 245, 210, 0.03) 0 2px, transparent 2px 9px);
+    opacity: 0.7;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bright);
+    border: 1px solid rgba(214, 182, 117, 0.4);
+    border-radius: 999px;
+    padding: 6px 12px;
+    background: rgba(10, 9, 7, 0.55);
+    backdrop-filter: blur(4px);
+  }
+
+  .portfolio .body {
+    padding: 26px 28px 28px;
+  }
+
+  .portfolio h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 27px;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .portfolio p {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 420px;
+  }
+
+  .cinematic {
+    --r: 18px;
+    overflow: hidden;
+  }
+
+  .cinematic .frame {
+    position: relative;
+    aspect-ratio: 21 / 9;
+    background:
+      radial-gradient(90% 140% at 78% 8%, rgba(245, 228, 173, 0.16), transparent 55%),
+      linear-gradient(130deg, #0a0a0a, #17130c 55%, #0a0a0a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cinematic .frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0 3px, transparent 3px 120px);
+    opacity: 0.35;
+  }
+
+  .play {
+    position: relative;
+    z-index: 2;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 36% 30%, #F5E4AD, #C6A56B 45%, #8C682F 100%);
+    color: #241a0a;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 30px -8px rgba(201, 169, 97, 0.6);
+  }
+
+  .play svg { width: 26px; height: 26px; margin-left: 4px; }
+
+  .cinematic .caption {
+    position: absolute;
+    left: 22px;
+    bottom: 18px;
+    z-index: 2;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ink);
+    font-size: 16px;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .service {
+    --r: 16px;
+    padding: 28px 26px;
+  }
+
+  .service .icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 20px;
+    color: var(--bright);
+    border: 1px solid rgba(214, 182, 117, 0.28);
+    background: linear-gradient(160deg, rgba(214, 182, 117, 0.16), rgba(140, 104, 47, 0.04));
+  }
+
+  .service h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 21px;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .service p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .service .from {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .form-card {
+    --r: 20px;
+    padding: 34px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: end;
+  }
+
+  .form-card .intro {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+
+  .form-card h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 24px;
+    margin: 8px 0 6px;
+    color: var(--ink);
+  }
+
+  .form-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13.5px;
+    max-width: 440px;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 8px; }
+
+  .field > span {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .input-wrap {
+    --r: 12px;
+    --ring-w: 1px;
+    --dur: 11s;
+    background: #0b0b0b;
+    border-radius: 12px;
+  }
+
+  .input-wrap input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 14px 16px;
+    position: relative;
+    z-index: 2;
+    border-radius: 12px;
+  }
+
+  .input-wrap input::placeholder { color: #6f6a5e; }
+
+  .input-wrap:focus-within::before {
+    filter: brightness(1.4);
+    animation-duration: 3.5s;
+  }
+
+  .form-card .actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+
+  .big-panel {
+    --r: 26px;
+    --ring-w: 2px;
+    --dur: 12s;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .big-panel .inner-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(420px 240px at 15% 0%, rgba(214, 182, 117, 0.12), transparent 65%);
+    z-index: 0;
+  }
+
+  .big-panel h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(24px, 3vw, 34px);
+    margin: 12px 0 12px;
+    color: var(--ink);
+    max-width: 640px;
+  }
+
+  .big-panel p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 560px;
+    font-size: 14.5px;
+  }
+
+  .mini-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  .mini {
+    --r: 12px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .mini strong {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .mini span { font-size: 12px; color: var(--muted); }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .compare {
+    --r: 14px;
+    padding: 20px 16px 18px;
+    min-height: 168px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .compare .id {
+    font-family: var(--display);
+    font-size: 20px;
+    color: var(--soft);
+    letter-spacing: 0.08em;
+  }
+
+  .compare .name {
+    font-family: var(--serif);
+    color: var(--ink);
+    font-size: 15px;
+    margin-top: 10px;
+  }
+
+  .compare .desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 6px;
+  }
+
+  .footer {
+    margin-top: 70px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .footer .brand {
+    font-family: var(--display);
+    letter-spacing: 0.2em;
+    color: var(--soft);
+  }
+
+  .stack { display: grid; gap: 26px; }
+
+  @media (max-width: 960px) {
+    .swatches { grid-template-columns: repeat(2, 1fr); }
+    .three-col { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-card { grid-template-columns: 1fr; }
+    .mini-row { grid-template-columns: 1fr; }
+    .hero-title { white-space: normal; }
+    .big-panel { padding: 34px 26px; }
+  }
+
+  @media (max-width: 560px) {
+    .page { padding: 0 18px 90px; }
+    .swatches { grid-template-columns: 1fr 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .form-card { padding: 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .metal-text,
+    .metal-text::after,
+    .metal-bar,
+    .metal-bar::after,
+    .ring::before,
+    .sheen::after,
+    .btn-gold::after {
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-kicker">Syed Productions — Finish Study</div>
+      <div class="hero-name">SYED PRODUCTIONS</div>
+      <h1 class="hero-title metal-text" data-text="METALLIC GOLD">METALLIC GOLD</h1>
+      <p class="hero-sub">A luxury metallic finish study — polished gold on deep cinematic black.</p>
+      <div class="hero-note"><span class="dot"></span> Standalone experiment — not applied to the live site</div>
+    </header>
+
+    <div class="rule"></div>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 — Palette</span>
+          <h2>The metallic gold scale</h2>
+        </div>
+        <p>Five calibrated tones layered to read as real polished metal rather than a flat fill.</p>
+      </div>
+
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#8C682F"></div>
+          <div class="swatch-body"><strong>Deep Gold</strong><span>#8C682F</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#A98245"></div>
+          <div class="swatch-body"><strong>Antique Gold</strong><span>#A98245</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#D6B675"></div>
+          <div class="swatch-body"><strong>Champagne Gold</strong><span>#D6B675</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#F5E4AD"></div>
+          <div class="swatch-body"><strong>Bright Highlight</strong><span>#F5E4AD</span></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#C6A56B"></div>
+          <div class="swatch-body"><strong>Soft Gold</strong><span>#C6A56B</span></div>
+        </div>
+      </div>
+
+      <div class="metal-bar" aria-hidden="true"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 — Typography</span>
+          <h2>Polished gold letterforms</h2>
+        </div>
+        <p>Animated background reflection with layered depth shadows, so the type reads like engraved metal.</p>
+      </div>
+
+      <h2 class="metal-text" data-text="CINEMATIC LUXURY" style="font-size:clamp(34px,7vw,76px);line-height:1;margin:0 0 22px;">CINEMATIC LUXURY</h2>
+      <p style="font-family:var(--serif);font-style:italic;font-size:clamp(20px,3vw,30px);color:var(--soft);margin:0 0 10px;">Light, shadow and story — crafted frame by frame.</p>
+      <p style="color:var(--muted);max-width:560px;margin:0;">Body copy stays quiet and warm so the metallic display type and gold edges remain the hero of each composition.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 — Button</span>
+          <h2>Gold-biscuit button</h2>
+        </div>
+        <p>Reference recreation of the current gold button, with a smooth light-sweep on hover and no glitter.</p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-gold" type="button">Book a Session</button>
+        <button class="btn-ghost" type="button">View Portfolio</button>
+        <span class="hint">Hover the gold button to trigger the light sweep.</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 — Border System</span>
+          <h2>Animated metallic gold borders</h2>
+        </div>
+        <p>Light travels along the edges continuously but subtly. Reflections intensify on hover.</p>
+      </div>
+
+      <div class="showcase">
+        <article class="ring ring--hair glow portfolio">
+          <div class="media">
+            <span class="tag">Wedding Film</span>
+          </div>
+          <div class="body">
+            <h3>The Golden Hour Vows</h3>
+            <p>A luxury portfolio card with a thin metallic hairline and a single travelling highlight.</p>
+            <button class="btn-gold" type="button" style="padding:11px 24px;font-size:11px;">View Case</button>
+          </div>
+        </article>
+
+        <div class="ring ring--multi glow sheen cinematic">
+          <div class="frame">
+            <div class="play">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="caption">Cinematic image container — multi-shade border</span>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <article class="ring ring--corner glow service">
+            <div class="icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 10l4.5-2.5v9L15 14M4 6h11v12H4z"/></svg>
+            </div>
+            <h3>Film Production</h3>
+            <p>Full-service cinematic production with champagne corner highlights travelling the edges.</p>
+            <span class="from">From PKR 150,000</span>
+          </article>
+
+          <article class="ring ring--periodic glow service">
+            <div class="icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h4l2-3 4 6 2 3h4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            </div>
+            <h3>Event Coverage</h3>
+            <p>A periodically sweeping highlight that pauses, then glides around the frame again.</p>
+            <span class="from">From PKR 90,000</span>
+          </article>
+
+          <article class="ring ring--double glow service">
+            <div class="icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 16.8 6.4 20.2 8 13.8 3 9.5 9.5 9z"/></svg>
+            </div>
+            <h3>Creative Direction</h3>
+            <p>Double metal treatment: rotating outer ring plus an inner hairline reflection.</p>
+            <span class="from">Custom Quote</span>
+          </article>
+        </div>
+
+        <div class="ring ring--hair glow form-card">
+          <div class="intro c">
+            <span class="eyebrow">Premium Enquiry</span>
+            <h3>Start a project</h3>
+            <p>A premium form input wrapped in a metallic border that brightens on focus.</p>
+          </div>
+          <label class="field c">
+            <span>Full name</span>
+            <span class="ring input-wrap">
+              <input type="text" placeholder="Your name" />
+            </span>
+          </label>
+          <label class="field c">
+            <span>Email</span>
+            <span class="ring input-wrap">
+              <input type="email" placeholder="you@studio.com" />
+            </span>
+          </label>
+          <div class="actions c">
+            <button class="btn-gold" type="button">Send Enquiry</button>
+          </div>
+        </div>
+
+        <div class="ring ring--double glow sheen big-panel">
+          <div class="inner-glow"></div>
+          <div class="c">
+            <span class="eyebrow">05 — Section Container</span>
+            <h3>A large section framed in moving gold light.</h3>
+            <p>The edge reflection drifts slowly across the whole container while a soft champagne glow diffuses into the black.</p>
+            <div class="mini-row">
+              <div class="mini"><strong>Subtle by default</strong><span>Motion is always present but understated.</span></div>
+              <div class="mini"><strong>Stronger on hover</strong><span>Edges brighten when the surface is engaged.</span></div>
+              <div class="mini"><strong>Clean corners</strong><span>Masked rings keep every radius crisp.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">06 — Compare</span>
+          <h2>Border finishes side by side</h2>
+        </div>
+        <p>Review each treatment at identical scale to choose the finish before it goes anywhere near the site.</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="ring ring--hair compare">
+          <div class="c"><div class="id">A</div><div class="name">Hairline Shimmer</div><div class="desc">1px edge, one slow travelling highlight.</div></div>
+        </div>
+        <div class="ring ring--multi compare">
+          <div class="c"><div class="id">B</div><div class="name">Multi-Shade Conic</div><div class="desc">Full gold spectrum rotating around the frame.</div></div>
+        </div>
+        <div class="ring ring--corner compare">
+          <div class="c"><div class="id">C</div><div class="name">Corner Champagne</div><div class="desc">Two soft highlights sweep opposing corners.</div></div>
+        </div>
+        <div class="ring ring--double compare">
+          <div class="c"><div class="id">D</div><div class="name">Double Metal</div><div class="desc">Outer ring plus inner hairline and depth.</div></div>
+        </div>
+        <div class="ring ring--periodic compare">
+          <div class="c"><div class="id">E</div><div class="name">Periodic Sweep</div><div class="desc">Highlight glides, pauses, then returns.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="brand">SYED PRODUCTIONS</span>
+      <span>Metallic gold finish study · standalone demo · open in a browser to preview</span>
+    </footer>
+  </div>
+</body>
+</html>
