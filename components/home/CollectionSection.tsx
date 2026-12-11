@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import { destinations, bookingDestinations } from '@/lib/data';
+import { destinations } from '@/lib/data';
 import type { Destination } from '@/types';
 import { serviceEnquiry, whatsappUrl } from '@/utils/whatsapp';
 import SpotlightSlider from '@/components/home/SpotlightSlider';
@@ -26,7 +26,7 @@ export default function CollectionSection() {
 
   return (
     <>
-      <SpotlightSlider items={bookingDestinations} onOpen={openService} />
+      <SpotlightSlider items={destinations} onOpen={openService} />
       <DestinationModal
         destination={destination}
         onClose={close}

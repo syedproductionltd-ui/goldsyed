@@ -51,14 +51,15 @@ function splitTitle(name: string): [string, string] {
 }
 
 function buildSlides(items: Destination[]): Slide[] {
-  return items.map((dest, i) => ({
+  const source = SLIDE_IMAGES.length > 0 ? items.slice(0, SLIDE_IMAGES.length) : items;
+  return source.map((dest, i) => ({
     id: dest.id,
     place: `${capitalize(dest.category)} · ${dest.tier}`,
     title: splitTitle(dest.name),
     desc: dest.description,
     img: SLIDE_IMAGES[i] ?? '',
     grad: GRADIENTS[i % GRADIENTS.length] ?? GRADIENTS[0] ?? '#000000',
-    hideText: i === 0,
+    hideText: true,
   }));
 }
 

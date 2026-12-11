@@ -86,6 +86,13 @@ export default function SiteNav() {
     >
       <div className="nav-container">
         <Link href="/" className="nav-logo" aria-label={`${brandName} Home`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/Golden Cinematic Film Ribbon Logo.png"
+            alt={brandName}
+            className="logo-img"
+          />
+          <span className="nav-logo-divider" aria-hidden="true" />
           <span className="nav-brand-name">Syed Production</span>
         </Link>
 
