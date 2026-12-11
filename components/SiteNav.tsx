@@ -92,8 +92,8 @@ export default function SiteNav() {
             alt={brandName}
             className="logo-img"
           />
-          <span className="brand-swap-a">Syed</span>
-          <span className="brand-swap-b">Production</span>
+          <span className="nav-logo-divider" aria-hidden="true" />
+          <span className="nav-brand-name">Syed Production</span>
         </Link>
 
         <button
@@ -108,14 +108,14 @@ export default function SiteNav() {
         </button>
 
         <ul className={`nav-links${open ? ' open' : ''}`} role="list">
-          {LINKS.map((link) => (
+          {LINKS.filter((link) => !link.cta).map((link) => (
             <li key={link.href}>
               {link.external ? (
                 <a
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`nav-link${link.cta ? ' nav-link--cta' : ''}`}
+                  className="nav-link"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
@@ -123,7 +123,7 @@ export default function SiteNav() {
               ) : (
                 <Link
                   href={link.href}
-                  className={`nav-link${link.cta ? ' nav-link--cta' : ''}`}
+                  className="nav-link"
                   aria-current={pathname === link.href ? 'page' : undefined}
                   onClick={() => setOpen(false)}
                 >
@@ -132,6 +132,30 @@ export default function SiteNav() {
               )}
             </li>
           ))}
+          <li className="nav-cta-item">
+            <Link
+              href="/contact"
+              className="nav-link nav-link--cta"
+              aria-current={pathname === '/contact' ? 'page' : undefined}
+              onClick={() => setOpen(false)}
+            >
+              <span>Contact Us</span>
+              <svg
+                className="nav-cta-arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+          </li>
         </ul>
       </div>
 

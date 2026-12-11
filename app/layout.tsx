@@ -1,5 +1,10 @@
 import type { Metadata } from 'next';
-import { Playfair_Display, Inter } from 'next/font/google';
+import {
+  Playfair_Display,
+  Cormorant_Garamond,
+  Manrope,
+  Inter,
+} from 'next/font/google';
 import '@/styles/globals.css';
 import { siteUrl } from '@/utils/whatsapp';
 import { organizationSchema, websiteSchema } from '@/utils/seo';
@@ -12,6 +17,21 @@ const playfair = Playfair_Display({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-playfair',
+  display: 'swap',
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-manrope',
   display: 'swap',
 });
 
@@ -115,7 +135,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${playfair.variable} ${inter.variable}`}
+      className={`${playfair.variable} ${cormorant.variable} ${manrope.variable} ${inter.variable}`}
     >
       <head>
         <DarkModeScript />

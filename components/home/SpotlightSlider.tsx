@@ -1,22 +1,25 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { largeImageUrl } from '@/lib/data';
 import type { Destination } from '@/types';
 
-const DURATION = 7000;
+const DURATION = 3000;
 
 /** How many upcoming cards are shown in the rail at once. */
 const RAIL_COUNT = 3;
 
-/** Custom slide backgrounds, in slide order. Slides beyond the list fall back to service images. */
-const SLIDE_IMAGES = [
-  '/images/services/IMG_9471.PNG',
+/** Add new slide backgrounds here in slide order, e.g. '/images/services/spotlight/name.jpg'. */
+const SLIDE_IMAGES: string[] = [
   '/images/services/spotlight/IMG_9459.jpg',
   '/images/services/spotlight/IMG_9468.jpg',
   '/images/services/spotlight/IMG_9469.jpg',
-  '/images/services/spotlight/IMG_9480.jpg',
-  '/images/services/spotlight/IMG_9481.jpg',
+  '/images/services/spotlight/IMG_9482.jpg',
+  '/images/services/spotlight/IMG_9483.jpg',
+  '/images/services/spotlight/IMG_9485.jpg',
+  '/images/services/spotlight/IMG_9488.jpg',
+  '/images/services/spotlight/IMG_9489.jpg',
+  '/images/services/spotlight/IMG_9490.jpg',
+  '/images/services/spotlight/IMG_9495.jpg',
 ];
 
 const GRADIENTS = [
@@ -53,7 +56,7 @@ function buildSlides(items: Destination[]): Slide[] {
     place: `${capitalize(dest.category)} · ${dest.tier}`,
     title: splitTitle(dest.name),
     desc: dest.description,
-    img: SLIDE_IMAGES[i] ?? largeImageUrl(dest.image),
+    img: SLIDE_IMAGES[i] ?? '',
     grad: GRADIENTS[i % GRADIENTS.length] ?? GRADIENTS[0] ?? '#000000',
     hideText: i === 0,
   }));
@@ -116,7 +119,9 @@ export default function SpotlightSlider({
     const timers: number[] = [];
 
     const bgFor = (slide: Slide) =>
-      `url("${slide.img}") center/cover no-repeat, ${slide.grad}`;
+      slide.img
+        ? `url("${slide.img}") center/cover no-repeat, ${slide.grad}`
+        : slide.grad;
 
     const order = (n: number) =>
       Array.from(
