@@ -13,13 +13,13 @@ const SLIDE_IMAGES: string[] = [
   '/images/services/spotlight/IMG_9459.jpg',
   '/images/services/spotlight/IMG_9468.jpg',
   '/images/services/spotlight/IMG_9469.jpg',
-  '/images/services/spotlight/IMG_9482.jpg',
   '/images/services/spotlight/IMG_9483.jpg',
   '/images/services/spotlight/IMG_9485.jpg',
   '/images/services/spotlight/IMG_9488.jpg',
   '/images/services/spotlight/IMG_9489.jpg',
   '/images/services/spotlight/IMG_9490.jpg',
   '/images/services/spotlight/IMG_9495.jpg',
+  '/images/services/spotlight/Screenshot-2026-12-08.jpg',
 ];
 
 const GRADIENTS = [
